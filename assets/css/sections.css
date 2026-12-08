@@ -398,3 +398,7 @@
 @media (min-width: 1040px) {
   .project-panel-main .cards-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Links dentro do texto corrido (ex.: Mulheres em Dados no Sobre) */
+.text-link { text-decoration: underline; text-decoration-color: hsl(var(--muted-fg) / .6); text-underline-offset: .2em; transition: text-decoration-color .2s; }
+.text-link:hover { text-decoration-color: hsl(var(--fg)); }

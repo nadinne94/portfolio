@@ -29,7 +29,7 @@
 .cv-item h3 { font-size: 1.45rem; line-height: 1.1; }
 .cv-date { color: hsl(var(--faint-fg)); font-size: .92rem; white-space: nowrap; }
 .cv-org { color: hsl(var(--faint-fg)); font-size: .92rem; margin: .15rem 0 .5rem; overflow-wrap: anywhere; }
-.cv-org a { text-decoration: underline; text-decoration-color: hsl(var(--border)); text-underline-offset: .2em; }
+.cv-org a, .cv-list a { text-decoration: underline; text-decoration-color: hsl(var(--border)); text-underline-offset: .2em; }
 .cv-item ul, .cv-list { padding-left: 1.1rem; display: grid; gap: .35rem; color: hsl(var(--muted-fg)); }
 .cv-item ul li::marker, .cv-list li::marker { color: hsl(var(--faint-fg)); }
 .cv-item--compact + .cv-item--compact { margin-top: .9rem; }
