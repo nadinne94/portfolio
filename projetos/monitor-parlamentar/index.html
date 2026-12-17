@@ -113,7 +113,7 @@
       <div class="cards-grid monitor-practices" data-reveal>
         <div class="card">
           <h3>Testes desde o primeiro commit</h3>
-          <p>Testes unitários com pytest, testes de ingestão contra respostas gravadas da API (sem depender da rede) e testes de dados no dbt para duplicatas e mapeamentos.</p>
+          <p>Testes unitários com pytest, testes de ingestão contra respostas gravadas da API (sem depender da rede) e testes de dados no dbt para duplicatas, mapeamentos e premissas da fonte, que avisam quando a API passa a publicar algo fora do que foi investigado.</p>
           <div class="card-tags"><span class="card-tag">pytest</span><span class="card-tag">dbt tests</span><span class="card-tag">Cassetes</span></div>
         </div>
 
@@ -143,7 +143,7 @@
 
         <div class="card">
           <h3>Validação na entrada</h3>
-          <p>Cada recurso da API tem um modelo Pydantic. Dado fora do formato esperado é barrado na ingestão, antes de chegar às tabelas analíticas.</p>
+          <p>Cada recurso da API tem um modelo Pydantic. Dado fora do formato esperado é barrado na ingestão, antes de chegar às tabelas analíticas, e dado pessoal sensível, como o CPF de fornecedores, é mascarado nesse mesmo ponto.</p>
           <div class="card-tags"><span class="card-tag">Pydantic</span><span class="card-tag">Data Quality</span></div>
         </div>
       </div>
@@ -168,9 +168,17 @@
           <span>v0.2.0: Proposições</span>
           <p>Proposições de cada mês na página de cada deputado, separando autoria de coautoria, e persistência dos dados brutos em release do GitHub.</p>
         </div>
+        <div class="summary-block">
+          <span>v0.3.0: Votos nominais</span>
+          <p>Votações nominais do Plenário mês a mês na página de cada deputado, com a proposição afetada, o resultado e o voto. Votações secretas e registros automáticos têm tratamento próprio.</p>
+        </div>
+        <div class="summary-block">
+          <span>v0.4.0: Gastos da cota parlamentar</span>
+          <p>Despesas da cota por mês e por categoria, com aviso de mês ainda em aberto. O CPF de fornecedor pessoa física chega mascarado já na ingestão, e testes no dbt garantem que nenhum escapa.</p>
+        </div>
         <div class="summary-block summary-block--open">
-          <span>Em andamento: votos nominais</span>
-          <p>Ingestão mensal das votações do Plenário e o voto de cada deputado. Depois vêm presença em plenário e gastos da cota parlamentar.</p>
+          <span>Em andamento: presença em plenário</span>
+          <p>Última métrica do MVP. A investigação da API e a decisão sobre como contar a presença já estão registradas (spike S1 e ADR-010): a unidade é a sessão deliberativa, não o dia, e a ausência justificada é separada da falta.</p>
         </div>
       </div>
 
